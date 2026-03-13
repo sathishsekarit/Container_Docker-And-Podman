@@ -1,0 +1,33 @@
+version: '3.7'
+services:
+  hello-world-java:
+    image: sathishsekarit/hello-world-java-df1:0.0.1.Release
+    ports:
+      - "8081:8081"
+    restart: always
+    networks:
+      - docker-compose-network
+
+  students-api:
+    image: sathishsekarit/students-java-df1:0.0.2.RELEASE
+    ports:
+      - "8083:8083"
+    restart: always
+    networks:
+      - docker-compose-network
+
+  employee-api:
+    image: sathishsekarit/employee-java-df1:0.0.2.RELEASE
+    ports:
+      - "8082:8082"
+    restart: always
+    environment:
+      STUDENTS_SERVICE_HOST: http://students-api
+    depends_on:
+      - students-api
+    networks:
+      - docker-compose-network
+
+# Networks to be created to facilitate communication between containers
+networks:
+  docker-compose-network:
